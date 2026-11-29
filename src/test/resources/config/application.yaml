@@ -1,0 +1,7 @@
+# Se carga ADEMÁS de src/main/resources/application.yaml (classpath:/config/ tiene prioridad)
+app:
+  jwt:
+    secret: clave-de-pruebas-con-mas-de-32-caracteres-123
+  login:
+    # Alto para que los tests de integración (todos desde 127.0.0.1) no se bloqueen entre sí
+    max-intentos: 1000

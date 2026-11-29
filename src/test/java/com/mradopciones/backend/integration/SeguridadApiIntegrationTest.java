@@ -108,6 +108,6 @@ class SeguridadApiIntegrationTest extends ApiIntegrationBase {
                         .file(new MockMultipartFile("file", "a.png", "image/png", "x".getBytes()))
                         .header(AUTH, bearer(t)))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.url", startsWith("/uploads/")));
+                .andExpect(jsonPath("$.url", startsWith("/api/imagenes/")));   // ahora las fotos se guardan en la BD
     }
 }
