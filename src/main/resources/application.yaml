@@ -29,8 +29,21 @@ app:
     email: ${ADMIN_EMAIL:}
     password: ${ADMIN_PASSWORD:}
   jwt:
-    secret: ${JWT_SECRET:CLAVESUPERSECREATADDASASKSLADJAS}
+    secret: ${JWT_SECRET}
     expiration-ms: 86400000
   uploads-dir: ./uploads
+  cors:
+    pwa-origin: ${APP_CORS_PWA_ORIGIN:https://localhost}
+  login:
+    max-intentos: 5
+    ventana-minutos: 5
 server:
   port: ${PORT:8080}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
